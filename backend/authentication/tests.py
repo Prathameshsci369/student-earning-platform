@@ -1,3 +1,1 @@
-from django.test import TestCase
-
-# Create your tests here.
+print(eval(input("Enter two numbers separated by space: ").split()))
