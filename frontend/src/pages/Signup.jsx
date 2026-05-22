@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Briefcase, Mail, Lock, User } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useUserStore } from '../store/userStore';
+import {
+  PageTransition,
+  SlideUpWrapper,
+  FadeInWrapper,
+  AnimatedButton,
+} from '../components/Animations/AnimationWrappers';
+import { containerVariants, itemVariants } from '../animations/animationConfig';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -29,10 +37,17 @@ const Signup = () => {
   };
 
   return (
+    <PageTransition>
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+      <motion.div 
+        className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+      >
         
         {/* Header */}
+        <FadeInWrapper>
         <div className="text-center">
           <div className="flex justify-center">
             <div className="bg-primary/10 p-3 rounded-full">
@@ -46,19 +61,29 @@ const Signup = () => {
             Start finding opportunities today
           </p>
         </div>
+        </FadeInWrapper>
 
         {/* Form */}
-        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+        <motion.form 
+          className="mt-8 space-y-5" 
+          onSubmit={handleSubmit}
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           
           {/* Error Message */}
           {error && (
-            <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center">
+            <motion.div 
+              className="bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center"
+              variants={itemVariants}
+            >
               {error}
-            </div>
+            </motion.div>
           )}
 
           {/* Name */}
-          <div>
+          <motion.div variants={itemVariants}>
             <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -71,10 +96,10 @@ const Signup = () => {
                 placeholder="Priya Sharma"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Email */}
-          <div>
+          <motion.div variants={itemVariants}>
             <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -87,10 +112,10 @@ const Signup = () => {
                 placeholder="student@example.com"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Password */}
-          <div>
+          <motion.div variants={itemVariants}>
             <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -103,10 +128,10 @@ const Signup = () => {
                 placeholder="••••••••"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Skills */}
-          <div>
+          <motion.div variants={itemVariants}>
             <label className="block text-sm font-medium text-gray-700 mb-1">Your Skills</label>
             <input
               type="text"
@@ -116,27 +141,35 @@ const Signup = () => {
               placeholder="e.g. Python, Design, Writing"
             />
             <p className="text-xs text-gray-400 mt-1">Comma separated values</p>
-          </div>
+          </motion.div>
 
           {/* Submit Button */}
-          <button
+          <motion.div variants={itemVariants}>
+          <AnimatedButton
             type="submit"
             className="w-full py-3 px-4 bg-primary text-white rounded-lg font-semibold hover:bg-primary-dark transition shadow-md"
           >
             Create Account
-          </button>
+          </AnimatedButton>
+          </motion.div>
 
-        </form>
+        </motion.form>
 
-        <p className="text-center text-sm text-gray-500 mt-4">
+        <motion.p 
+          className="text-center text-sm text-gray-500 mt-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
           Already have an account?{' '}
           <Link to="/login" className="font-medium text-primary hover:underline">
             Log in
           </Link>
-        </p>
+        </motion.p>
 
-      </div>
+      </motion.div>
     </div>
+    </PageTransition>
   );
 };
 

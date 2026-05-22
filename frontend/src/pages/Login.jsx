@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Briefcase } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useUserStore } from '../store/userStore';
+import {
+  PageTransition,
+  SlideUpWrapper,
+  FadeInWrapper,
+  AnimatedButton,
+} from '../components/Animations/AnimationWrappers';
+import { containerVariants, itemVariants } from '../animations/animationConfig';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -27,9 +35,16 @@ const Login = () => {
   };
 
   return (
+    <PageTransition>
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
-      <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+      <motion.div 
+        className="max-w-md w-full bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+      >
         
+        <FadeInWrapper>
         <div className="text-center mb-8">
            <div className="flex justify-center mb-4">
             <div className="bg-primary/10 p-3 rounded-full">
@@ -39,18 +54,28 @@ const Login = () => {
           <h2 className="font-heading text-2xl font-bold text-gray-900">Welcome back</h2>
           <p className="text-gray-500 text-sm mt-1">Log in to your dashboard</p>
         </div>
+        </FadeInWrapper>
 
-        <form className="space-y-5" onSubmit={handleSubmit}>
+        <motion.form 
+          className="space-y-5" 
+          onSubmit={handleSubmit}
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           
           {/* Error Message */}
           {error && (
-            <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center">
+            <motion.div 
+              className="bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center"
+              variants={itemVariants}
+            >
               {error}
-            </div>
+            </motion.div>
           )}
 
           {/* Email */}
-          <div>
+          <motion.div variants={itemVariants}>
             <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -63,10 +88,10 @@ const Login = () => {
                 placeholder="student@example.com"
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Password */}
-          <div>
+          <motion.div variants={itemVariants}>
             <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -79,26 +104,34 @@ const Login = () => {
                 placeholder="••••••••"
               />
             </div>
-          </div>
+          </motion.div>
 
-          <button
+          <motion.div variants={itemVariants}>
+          <AnimatedButton
             type="submit"
             className="w-full py-3 px-4 bg-primary text-white rounded-lg font-semibold hover:bg-primary-dark transition shadow-md"
           >
             Log In
-          </button>
+          </AnimatedButton>
+          </motion.div>
 
-        </form>
+        </motion.form>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <motion.p 
+          className="text-center text-sm text-gray-500 mt-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
           Don't have an account?{' '}
           <Link to="/signup" className="font-medium text-primary hover:underline">
             Sign up
           </Link>
-        </p>
+        </motion.p>
 
-      </div>
+      </motion.div>
     </div>
+    </PageTransition>
   );
 };
 
